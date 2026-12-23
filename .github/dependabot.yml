@@ -7,9 +7,10 @@ updates:
     commit-message:
       prefix: "ci"
       include: "scope"
-    labels:
-      - "dependencies"
-      - "github-actions"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: "gomod"
     directory: "/"
@@ -17,6 +18,10 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "go"
+    groups:
+      go-dependencies:
+        patterns:
+          - "*"
 
   - package-ecosystem: "docker"
     directory: "/"
@@ -24,3 +29,7 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "docker"
+    groups:
+      docker:
+        patterns:
+          - "*"
